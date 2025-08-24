@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fullstack NodeJS Course</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        background-color: #0f1419;
+        color: #ffffff;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Added header with logo and user info */
+      .header {
+        background-color: #1a1d29;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #2a2d3a;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #ff6b35, #f7931e);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      .course-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .beta-badge {
+        background-color: #3b82f6;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      .user-section {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .user-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: #4ade80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      /* Created main container with two-panel layout */
+      .main-container {
+        display: flex;
+        height: calc(100vh - 60px);
+      }
+
+      .content-area {
+        flex: 1;
+        background-color: #1a1d29;
+        padding: 40px;
+        overflow-y: auto;
+      }
+
+      .sidebar {
+        width: 400px;
+        background-color: #0f1419;
+        border-left: 1px solid #2a2d3a;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Added main content styles */
+      .lesson-header {
+        margin-bottom: 32px;
+      }
+
+      .lesson-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .bookmark-icon {
+        width: 24px;
+        height: 24px;
+        opacity: 0.6;
+        cursor: pointer;
+      }
+
+      .lesson-date {
+        color: #888;
+        font-size: 14px;
+        margin-bottom: 32px;
+      }
+
+      .resource-section {
+        margin-bottom: 40px;
+      }
+
+      .resource-title {
+        color: #4ade80;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      .resource-list {
+        list-style: none;
+        margin-bottom: 24px;
+      }
+
+      .resource-item {
+        color: #4ade80;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .resource-link {
+        color: #3b82f6;
+        text-decoration: none;
+        word-break: break-all;
+      }
+
+      .resource-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Added navigation buttons */
+      .navigation {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+      }
+
+      .nav-button {
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: none;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .nav-button.prev {
+        background-color: #2a2d3a;
+        color: #888;
+      }
+
+      .nav-button.next {
+        background-color: #4ade80;
+        color: #000;
+      }
+
+      .nav-button:hover {
+        transform: translateY(-1px);
+      }
+
+      /* Updated sidebar styles */
+      .search-bar {
+        display: flex;
+        align-items: center;
+        background-color: #2a2d3a;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 20px;
+        border: 1px solid #3a3d4a;
+      }
+
+      .search-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: 12px;
+        opacity: 0.6;
+      }
+
+      .search-input {
+        background: none;
+        border: none;
+        color: #ffffff;
+        font-size: 14px;
+        width: 100%;
+        outline: none;
+      }
+
+      .search-input::placeholder {
+        color: #888;
+      }
+
+      .course-list {
+        list-style: none;
+        padding: 0 20px;
+        overflow-y: auto;
+        flex: 1;
+      }
+
+      .course-item {
+        background-color: #1a1d29;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        overflow: hidden;
+        border: 1px solid #2a2d3a;
+      }
+
+      .course-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .course-header:hover {
+        background-color: #232530;
+      }
+
+      .course-info h3 {
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .course-meta {
+        font-size: 12px;
+        color: #888;
+      }
+
+      .dropdown-arrow {
+        width: 16px;
+        height: 16px;
+        transition: transform 0.3s ease;
+      }
+
+      .course-item.active .dropdown-arrow {
+        transform: rotate(180deg);
+      }
+
+      .course-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background-color: #0f1419;
+      }
+
+      .course-item.active .course-content {
+        max-height: 1000px;
+      }
+
+      .lesson-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        border-top: 1px solid #2a2d3a;
+        transition: background-color 0.2s;
+        cursor: pointer;
+      }
+
+      .lesson-item:hover {
+        background-color: #1a1d29;
+      }
+
+      .lesson-item.current {
+        background-color: #2a2d3a;
+      }
+
+      .lesson-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: 12px;
+        opacity: 0.7;
+      }
+
+      .lesson-info {
+        flex: 1;
+      }
+
+      .lesson-title-small {
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+
+      .lesson-duration {
+        font-size: 11px;
+        color: #888;
+      }
+
+      .lesson-status {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #4ade80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lesson-status::after {
+        content: "✓";
+        font-size: 8px;
+        color: white;
+      }
+
+      /* Added responsive design */
+      @media (max-width: 1024px) {
+        .sidebar {
+          width: 350px;
+        }
+
+        .content-area {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .main-container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          height: 300px;
+        }
+
+        .content-area {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Added header section -->
+    <div class="header">
+      <div class="logo-section">
+        <span class="course-title">Fullstack NodeJS</span>
+        <span class="beta-badge">PRO</span>
+      </div>
+      <div class="user-section">
+        <div class="user-avatar">V</div>
+        <span>Chào user</span>
+      </div>
+    </div>
+
+    <!-- Created main two-panel layout -->
+    <div class="main-container">
+      <!-- Main Content Area -->
+      <div class="content-area">
+        <div class="lesson-header">
+          <h1 class="lesson-title">
+            Thông tin tài nguyên trong khóa học
+            <svg
+              class="bookmark-icon"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+              ></path>
+            </svg>
+          </h1>
+          <div class="lesson-date">Cập nhật tháng 3 năm 2025</div>
+        </div>
+
+        <div class="resource-section">
+          <h2 class="resource-title"># Tài nguyên dùng chung</h2>
+          <ul class="resource-list">
+            <li class="resource-item"># Tài nguyên của lớp K6</li>
+            <li class="resource-item"># Tài nguyên của lớp K5</li>
+            <li class="resource-item"># Tài nguyên của lớp K4</li>
+            <li class="resource-item"># Tài nguyên của lớp K3</li>
+            <li class="resource-item"># Tài nguyên của lớp K2</li>
+            <li class="resource-item"># Tài nguyên của lớp K1</li>
+          </ul>
+
+          <h2 class="resource-title"># Tài nguyên dùng chung</h2>
+          <p>
+            Outline khóa học:
+            <!-- <a
+              href="https://drive.google.com/drive/folders/1nYQSqPeeBaEdyD9VbIzptCX_-4S2PH6w"
+              class="resource-link"
+              target="_blank"
+              >https://drive.google.com/drive/folders/1nYQSqPeeBaEdyD9VbIzptCX_-4S2PH6w</a
+            > -->
+          </p>
+
+          <p>
+            1. Github:
+            <!-- <a
+              href="https://github.com/hoangnm-ndm/F8-K11-ReactJS"
+              class="resource-link"
+              target="_blank"
+              >https://github.com/hoangnm-ndm/F8-K11-ReactJS</a
+            > -->
+          </p>
+        </div>
+
+        <!-- Added navigation buttons -->
+        <div class="navigation">
+          <button class="nav-button prev" onclick="previousLesson()">
+            BÀI TRƯỚC
+          </button>
+          <button class="nav-button next" onclick="nextLesson()">
+            BÀI TIẾP THEO →
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <svg class="search-icon" fill="currentColor" viewBox="0 0 20 20">
+            <path
+              fill-rule="evenodd"
+              d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Tìm theo tên bài học"
+          />
+        </div>
+
+        <!-- Course List -->
+        <ul class="course-list">
+          <li class="course-item active">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>1. Nhập môn lập trình web</h3>
+                <div class="course-meta">11 / 11 | 01:25:52</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item current"
+                onclick="selectLesson(this, 'Thông tin tài nguyên trong khóa học')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">
+                    1.1 Thông tin tài nguyên trong khóa học
+                  </div>
+                  <div class="lesson-duration">01:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Hướng dẫn cài đặt VS Code và các tiện ích')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">
+                    1.2 Hướng dẫn cài đặt VS Code và các tiện ích
+                  </div>
+                  <div class="lesson-duration">18:01</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Cài Git trên MacOS (dùng Windows bỏ qua video này)')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                  <path
+                    fill-rule="evenodd"
+                    d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">
+                    1.3 Cài Git trên MacOS (dùng Windows bỏ qua video này)
+                  </div>
+                  <div class="lesson-duration">03:29</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>2. Ngôn ngữ đánh dấu HTML</h3>
+                <div class="course-meta">13 / 14 | 20:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Giới thiệu về HTML')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">2.1 Giới thiệu về HTML</div>
+                  <div class="lesson-duration">05:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>3. Nhập môn CSS</h3>
+                <div class="course-meta">8 / 10 | 11:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'CSS là gì?')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">3.1 CSS là gì?</div>
+                  <div class="lesson-duration">04:20</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>4. CSS cơ bản</h3>
+                <div class="course-meta">31 / 32 | 01:03:59</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Selectors trong CSS')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">4.1 Selectors trong CSS</div>
+                  <div class="lesson-duration">12:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>5. CSS Nâng Cao</h3>
+                <div class="course-meta">13 / 20 | 54:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Flexbox Layout')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">5.1 Flexbox Layout</div>
+                  <div class="lesson-duration">18:45</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>6. Responsive Web Design</h3>
+                <div class="course-meta">7 / 7 | 53:29</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Media Queries')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">6.1 Media Queries</div>
+                  <div class="lesson-duration">15:20</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>7. Ngôn ngữ SCSS</h3>
+                <div class="course-meta">19 / 19 | 01:07:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Giới thiệu SCSS')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">7.1 Giới thiệu SCSS</div>
+                  <div class="lesson-duration">08:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>8. Thực hành chuyển Figma sang HTML, CSS</h3>
+                <div class="course-meta">7 / 7 | 01:42:38</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Phân tích thiết kế')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">8.1 Phân tích thiết kế</div>
+                  <div class="lesson-duration">12:45</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>9. Xây dựng dự án Convert thiết kế sang HTML - CSS</h3>
+                <div class="course-meta">8 / 8 | 31:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Setup dự án')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">9.1 Setup dự án</div>
+                  <div class="lesson-duration">05:15</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>10. Javascript Cơ Bản</h3>
+                <div class="course-meta">22 / 24 | 59:03</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Giới thiệu JavaScript')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">
+                    10.1 Giới thiệu JavaScript
+                  </div>
+                  <div class="lesson-duration">08:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>11. Xử lý chuỗi (String)</h3>
+                <div class="course-meta">8 / 9 | 16:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'String methods')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">11.1 String methods</div>
+                  <div class="lesson-duration">12:20</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>12. Xử lý mảng (Array)</h3>
+                <div class="course-meta">11 / 17 | 32:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Array methods')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">12.1 Array methods</div>
+                  <div class="lesson-duration">15:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>13. Xử lý đối tượng (Object)</h3>
+                <div class="course-meta">16 / 18 | 39:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Object properties')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">13.1 Object properties</div>
+                  <div class="lesson-duration">18:45</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>14. Xử lý kiểu số (Number)</h3>
+                <div class="course-meta">6 / 7 | 16:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Number methods')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">14.1 Number methods</div>
+                  <div class="lesson-duration">10:20</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>15. DOM trong Javascript</h3>
+                <div class="course-meta">25 / 30 | 01:45:32</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'DOM Manipulation')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">15.1 DOM Manipulation</div>
+                  <div class="lesson-duration">22:15</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>16. Event trong Javascript</h3>
+                <div class="course-meta">3 / 3 | 15:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Event Listeners')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">16.1 Event Listeners</div>
+                  <div class="lesson-duration">15:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>17. Strict Mode trong Javascript</h3>
+                <div class="course-meta">3 / 3 | 09:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Strict Mode')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">17.1 Strict Mode</div>
+                  <div class="lesson-duration">09:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>18. ES6</h3>
+                <div class="course-meta">10 / 10 | 36:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Arrow Functions')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">18.1 Arrow Functions</div>
+                  <div class="lesson-duration">12:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>19. Xử lý bất đồng bộ</h3>
+                <div class="course-meta">4 / 6 | 15:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div class="lesson-item" onclick="selectLesson(this, 'Promises')">
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">19.1 Promises</div>
+                  <div class="lesson-duration">15:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>20. Hoisting - Try Catch</h3>
+                <div class="course-meta">3 / 3 | 14:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div class="lesson-item" onclick="selectLesson(this, 'Hoisting')">
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">20.1 Hoisting</div>
+                  <div class="lesson-duration">14:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>21. Fetch API</h3>
+                <div class="course-meta">12 / 13 | 54:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Fetch API')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">21.1 Fetch API</div>
+                  <div class="lesson-duration">25:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>22. Storage trong Javascript</h3>
+                <div class="course-meta">3 / 3 | 03:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'LocalStorage')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">22.1 LocalStorage</div>
+                  <div class="lesson-duration">03:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>23. BOM trong Javascript</h3>
+                <div class="course-meta">11 / 11 | 21:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Window Object')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">23.1 Window Object</div>
+                  <div class="lesson-duration">21:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>24. Xử lý thời gian (DateTime)</h3>
+                <div class="course-meta">7 / 9 | 28:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Date Object')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">24.1 Date Object</div>
+                  <div class="lesson-duration">28:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>25. Regular Expression</h3>
+                <div class="course-meta">5 / 5 | 13:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'RegEx Patterns')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">25.1 RegEx Patterns</div>
+                  <div class="lesson-duration">13:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>26. Package và Module Bundler</h3>
+                <div class="course-meta">4 / 4 | 29:03</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'NPM và Webpack')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">26.1 NPM và Webpack</div>
+                  <div class="lesson-duration">29:03</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>27. Thư viện React JS</h3>
+                <div class="course-meta">24 / 25 | 02:57:52</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Giới thiệu React')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">27.1 Giới thiệu React</div>
+                  <div class="lesson-duration">15:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>28. React Hook</h3>
+                <div class="course-meta">17 / 31 | 01:15:36</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'useState Hook')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">28.1 useState Hook</div>
+                  <div class="lesson-duration">20:45</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>29. Redux</h3>
+                <div class="course-meta">4 / 9 | 12:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Redux Store')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">29.1 Redux Store</div>
+                  <div class="lesson-duration">12:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>30. Các kiến thức khác</h3>
+                <div class="course-meta">6 / 6 | 01:41:06</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Kiến thức bổ sung')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">30.1 Kiến thức bổ sung</div>
+                  <div class="lesson-duration">35:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>31. NextJS Framework</h3>
+                <div class="course-meta">18 / 18 | 01:21:51</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Giới thiệu NextJS')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">31.1 Giới thiệu NextJS</div>
+                  <div class="lesson-duration">18:45</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>32. Kiến thức NodeJS nền tảng</h3>
+                <div class="course-meta">15 / 18 | 58:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'NodeJS Fundamentals')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">32.1 NodeJS Fundamentals</div>
+                  <div class="lesson-duration">25:30</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>33. ExpressJS Framework cần bản</h3>
+                <div class="course-meta">12 / 14 | 15:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Express Setup')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">33.1 Express Setup</div>
+                  <div class="lesson-duration">15:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>34. Mô hình MVC trong ExpressJS</h3>
+                <div class="course-meta">11 / 14 | 17:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'MVC Pattern')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">34.1 MVC Pattern</div>
+                  <div class="lesson-duration">17:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>35. Cơ sở dữ liệu (PostgreSQL)</h3>
+                <div class="course-meta">16 / 16 | 30:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'PostgreSQL Basics')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">35.1 PostgreSQL Basics</div>
+                  <div class="lesson-duration">30:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>36. Thao tác NodeJS với PostgreSQL</h3>
+                <div class="course-meta">17 / 17 | 22:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Database Connection')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">36.1 Database Connection</div>
+                  <div class="lesson-duration">22:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>37. Mail trong NodeJS (nodemailer)</h3>
+                <div class="course-meta">8 / 8 | 19:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Nodemailer Setup')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">37.1 Nodemailer Setup</div>
+                  <div class="lesson-duration">19:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>38. Authentication với NodeJS</h3>
+                <div class="course-meta">9 / 9 | 19:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'JWT Authentication')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">38.1 JWT Authentication</div>
+                  <div class="lesson-duration">19:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>39. Phân quyền người dùng trong NodeJS</h3>
+                <div class="course-meta">10 / 10 | 32:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Role-based Access')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">39.1 Role-based Access</div>
+                  <div class="lesson-duration">32:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>40. OAuth 2.0 trong NodeJS</h3>
+                <div class="course-meta">5 / 5 | 16:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'OAuth Implementation')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">
+                    40.1 OAuth Implementation
+                  </div>
+                  <div class="lesson-duration">16:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>41. RESTful API với NodeJS</h3>
+                <div class="course-meta">5 / 6 | 21:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'REST API Design')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">41.1 REST API Design</div>
+                  <div class="lesson-duration">21:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>
+                  42. RESTful API Authentication và Authorization với NodeJS
+                </h3>
+                <div class="course-meta">0 / 9 | 18:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'API Security')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">42.1 API Security</div>
+                  <div class="lesson-duration">18:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>43. Xử lý hàng đợi (Queue) trong NodeJS</h3>
+                <div class="course-meta">0 / 7 | 22:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Queue Implementation')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">
+                    43.1 Queue Implementation
+                  </div>
+                  <div class="lesson-duration">22:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>44. Cache trong NodeJS</h3>
+                <div class="course-meta">0 / 4 | 12:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Caching Strategies')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">44.1 Caching Strategies</div>
+                  <div class="lesson-duration">12:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>45. MVCS Architecture - Repository Pattern</h3>
+                <div class="course-meta">0 / 4 | 04:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Repository Pattern')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">45.1 Repository Pattern</div>
+                  <div class="lesson-duration">04:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>46. Bảo mật và các hình thức tấn công</h3>
+                <div class="course-meta">0 / 7 | 17:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Security Best Practices')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">
+                    46.1 Security Best Practices
+                  </div>
+                  <div class="lesson-duration">17:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>47. Kỹ năng làm việc với GIT Flow</h3>
+                <div class="course-meta">0 / 3 | 09:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Git Flow Workflow')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">47.1 Git Flow Workflow</div>
+                  <div class="lesson-duration">09:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+
+          <li class="course-item">
+            <div class="course-header" onclick="toggleCourse(this)">
+              <div class="course-info">
+                <h3>48. Dự án cuối khóa</h3>
+                <div class="course-meta">0 / 1 | 01:00</div>
+              </div>
+              <svg
+                class="dropdown-arrow"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </div>
+            <div class="course-content">
+              <div
+                class="lesson-item"
+                onclick="selectLesson(this, 'Final Project')"
+              >
+                <svg
+                  class="lesson-icon"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                <div class="lesson-info">
+                  <div class="lesson-title-small">48.1 Final Project</div>
+                  <div class="lesson-duration">01:00</div>
+                </div>
+                <div class="lesson-status"></div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+      let currentLessonIndex = 0;
+      const lessons = [
+        {
+          title: "Thông tin tài nguyên trong khóa học",
+          content: "resource-info",
+        },
+        {
+          title: "Hướng dẫn cài đặt VS Code và các tiện ích",
+          content: "vscode-setup",
+        },
+        { title: "Cài Git trên MacOS", content: "git-setup" },
+        // Add more lessons as needed
+      ];
+
+      function toggleCourse(header) {
+        const courseItem = header.parentElement;
+        const isActive = courseItem.classList.contains("active");
+
+        // Close all other dropdowns
+        document.querySelectorAll(".course-item.active").forEach((item) => {
+          if (item !== courseItem) {
+            item.classList.remove("active");
+          }
+        });
+
+        // Toggle current dropdown
+        courseItem.classList.toggle("active", !isActive);
+      }
+
+      function selectLesson(lessonElement, lessonTitle) {
+        // Remove current class from all lessons
+        document.querySelectorAll(".lesson-item.current").forEach((item) => {
+          item.classList.remove("current");
+        });
+
+        // Add current class to selected lesson
+        lessonElement.classList.add("current");
+
+        // Update main content
+        updateMainContent(lessonTitle);
+      }
+
+      function updateMainContent(lessonTitle) {
+        const titleElement = document.querySelector(".lesson-title");
+        titleElement.innerHTML = `${lessonTitle} <svg class="bookmark-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>`;
+      }
+
+      function nextLesson() {
+        const currentLesson = document.querySelector(".lesson-item.current");
+        const allLessons = document.querySelectorAll(".lesson-item");
+        const currentIndex = Array.from(allLessons).indexOf(currentLesson);
+
+        if (currentIndex < allLessons.length - 1) {
+          const nextLesson = allLessons[currentIndex + 1];
+          const lessonTitle = nextLesson.querySelector(
+            ".lesson-title-small"
+          ).textContent;
+          selectLesson(nextLesson, lessonTitle);
+
+          // Scroll to next lesson if needed
+          nextLesson.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function previousLesson() {
+        const currentLesson = document.querySelector(".lesson-item.current");
+        const allLessons = document.querySelectorAll(".lesson-item");
+        const currentIndex = Array.from(allLessons).indexOf(currentLesson);
+
+        if (currentIndex > 0) {
+          const prevLesson = allLessons[currentIndex - 1];
+          const lessonTitle = prevLesson.querySelector(
+            ".lesson-title-small"
+          ).textContent;
+          selectLesson(prevLesson, lessonTitle);
+
+          // Scroll to previous lesson if needed
+          prevLesson.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".course-item")) {
+          document.querySelectorAll(".course-item.active").forEach((item) => {
+            item.classList.remove("active");
+          });
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight" || event.key === "n") {
+          nextLesson();
+        } else if (event.key === "ArrowLeft" || event.key === "p") {
+          previousLesson();
+        }
+      });
+    </script>
+  </body>
+</html>
